@@ -66,7 +66,7 @@ class OverlayService : Service() {
     private val serviceScope = CoroutineScope(Dispatchers.Main + serviceJob)
 
     private lateinit var windowManager: WindowManager
-    private var overlayView: ComposeView? = null
+    private var overlayView: android.view.View? = null
     private lateinit var statsMonitor: SystemStatsMonitor
     private lateinit var settingsRepository: SettingsRepository
     private val serviceLifecycleOwner = CustomServiceLifecycleOwner()
@@ -254,7 +254,7 @@ class OverlayService : Service() {
         }
 
         container.addView(composeView)
-        overlayView = composeView
+        overlayView = container
 
         try {
             windowManager.addView(container, params)

@@ -19,4 +19,41 @@ class Sha256VerificationTest {
         // Verify SHA-256 is 64 hex characters long
         assertEquals(64, hash.length)
     }
+
+    @Test
+    fun testKnownSha256Hash() {
+        val updateManager = UpdateManager()
+        val tempFile = File.createTempFile("sha_known", ".tmp")
+        tempFile.writeText("hello")
+
+        val hash = updateManager.calculateSha256(tempFile)
+        tempFile.delete()
+
+        assertEquals(
+            "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+            hash
+        )
+    }
+
+    @Test
+    fun testEmptyFileSha256Hash() {
+        val updateManager = UpdateManager()
+        val tempFile = File.createTempFile("sha_empty", ".tmp")
+
+        val hash = updateManager.calculateSha256(tempFile)
+        tempFile.delete()
+
+        assertEquals(
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            hash
+        )
+    }
+
+    @Test
+    fun testDefaultUpdateUrl() {
+        assertEquals(
+            "https://raw.githubusercontent.com/dev-riddhi/system_resources/main/update.json",
+            UpdateManager.DEFAULT_UPDATE_URL
+        )
+    }
 }

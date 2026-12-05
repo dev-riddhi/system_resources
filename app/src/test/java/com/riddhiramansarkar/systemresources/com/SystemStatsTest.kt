@@ -87,4 +87,25 @@ class SystemStatsTest {
         assertFalse(state.isServiceRunning)
         assertFalse(state.isDownloading)
     }
+
+    @Test
+    fun testSystemStatsDefaults() {
+        val stats = SystemStats()
+        assertEquals(0f, stats.cpuUsagePercent, 0.001f)
+        assertEquals("N/A", stats.gpuUsageInfo)
+        assertEquals(0L, stats.usedMemoryMb)
+        assertEquals(0L, stats.totalMemoryMb)
+        assertEquals(0f, stats.memoryUsagePercent, 0.001f)
+        assertEquals(0, stats.fps)
+        assertEquals(60f, stats.refreshRateHz, 0.001f)
+    }
+
+    @Test
+    fun testOverlaySettingsCopy() {
+        val original = OverlaySettings()
+        val updated = original.copy(showCpu = false, opacity = 0.2f)
+        assertFalse(updated.showCpu)
+        assertTrue(updated.showGpu)
+        assertEquals(0.2f, updated.opacity, 0.001f)
+    }
 }
