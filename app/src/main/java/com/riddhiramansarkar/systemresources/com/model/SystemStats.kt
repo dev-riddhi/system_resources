@@ -30,10 +30,13 @@ data class OverlaySettings(
  * Release payload metadata from update.json.
  */
 data class UpdateInfo(
-    val versionCode: Int = 1,
-    val versionName: String = "1.0.0",
-    val apkUrl: String = "",
+    val packageName: String = "",
+    val name: String = "",
+    val description: String = "",
+    val versionCode: Double = 1.0,
     val sha256: String = "",
+    val iconUrl: String = "",
+    val downloadUrl: String = "",
     val releaseNotes: String = ""
 )
 

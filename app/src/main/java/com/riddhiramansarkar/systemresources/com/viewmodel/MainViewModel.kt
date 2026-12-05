@@ -104,7 +104,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 _uiState.update {
                     it.copy(
                         updateInfo = info,
-                        updateStatusMessage = "Latest version v${info.versionName} found."
+                        updateStatusMessage = "Latest version v${info.versionCode} found."
                     )
                 }
             }.onFailure { err ->

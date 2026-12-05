@@ -41,9 +41,24 @@ com.riddhiramansarkar.systemresources.com/
    - Swiping the app away from recent apps immediately terminates all foreground and background overlay tasks.
 
 3. **In-App Update & Reinstall System (SHA-256)**:
-   - Fetches release metadata from `update.json`.
+   - Fetches release metadata from `update.json` using the unified app store schema (`packageName`, `name`, `description`, decimal `versionCode`, `sha256`, `iconUrl`, `downloadUrl`, `releaseNotes`).
+   - Uses a decimal-parsable `versionCode` (e.g. `1.0`, `1.1`) derived from the project's `versionName`.
    - Calculates **SHA-256** checksum via `MessageDigest` before launching `FileProvider` package installation.
    - Supports forced reinstallation of the active release version.
+
+   **`update.json` Structure**:
+   ```json
+   {
+     "packageName": "com.riddhiramansarkar.systemresources.com",
+     "name": "System Resources",
+     "description": "Lightweight Android floating overlay displaying real-time CPU, GPU, RAM, FPS, and Display Refresh Rate metrics.",
+     "versionCode": 1.0,
+     "sha256": "<sha256-checksum>",
+     "iconUrl": "<icon-url>",
+     "downloadUrl": "<apk-download-url>",
+     "releaseNotes": "<release-notes>"
+   }
+   ```
 
 ---
 

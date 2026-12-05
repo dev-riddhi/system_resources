@@ -1,7 +1,0 @@
-{
-  "versionCode": 1,
-  "versionName": "1.0.0",
-  "apkUrl": "https://raw.githubusercontent.com/dev-riddhi/system_resources/main/release/app-release.apk",
-  "sha256": "c8f6d5149d22ce1f1d9c6e803d4b967079e2d5453531ee7edd49062D1d8b377a",
-  "releaseNotes": "Official release v1.0.0 featuring Material 3 Expressive UI, multi-SoC GPU sysfs inspector, DraggableFrameLayout gesture container, customizable floating metrics, window opacity control, SHA-256 installer verification, 12 unit tests, README documentation, and automatic task removal cleanup."
-}

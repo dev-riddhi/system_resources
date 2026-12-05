@@ -66,16 +66,22 @@ class SystemStatsTest {
     @Test
     fun testUpdateInfoData() {
         val info = UpdateInfo(
-            versionCode = 2,
-            versionName = "1.1.0",
-            apkUrl = "https://example.com/app.apk",
+            packageName = "com.riddhiramansarkar.systemresources.com",
+            name = "System Resources",
+            description = "Real-time hardware monitor",
+            versionCode = 1.1,
             sha256 = "abc123sha256",
+            iconUrl = "https://example.com/icon.png",
+            downloadUrl = "https://example.com/app.apk",
             releaseNotes = "New features"
         )
-        assertEquals(2, info.versionCode)
-        assertEquals("1.1.0", info.versionName)
-        assertEquals("https://example.com/app.apk", info.apkUrl)
+        assertEquals("com.riddhiramansarkar.systemresources.com", info.packageName)
+        assertEquals("System Resources", info.name)
+        assertEquals("Real-time hardware monitor", info.description)
+        assertEquals(1.1, info.versionCode, 0.001)
         assertEquals("abc123sha256", info.sha256)
+        assertEquals("https://example.com/icon.png", info.iconUrl)
+        assertEquals("https://example.com/app.apk", info.downloadUrl)
         assertEquals("New features", info.releaseNotes)
     }
 

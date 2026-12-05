@@ -380,32 +380,44 @@ fun DashboardScreen(
                         }
 
                         val updateInfo = uiState.updateInfo
-                        if (updateInfo != null && updateInfo.apkUrl.isNotEmpty()) {
-                            Button(
-                                onClick = {
-                                    onDownloadInstallUpdate(
-                                        updateInfo.apkUrl,
-                                        updateInfo.sha256
-                                    )
-                                },
-                                modifier = Modifier.weight(1f),
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = Color(0xFF10B981)
-                                )
-                            ) {
-                                Text("Install Release")
+                        if (updateInfo != null && updateInfo.downloadUrl.isNotEmpty()) {
+                            val context = androidx.compose.ui.platform.LocalContext.current
+                            val currentVersion = try {
+                                context.packageManager
+                                    .getPackageInfo(context.packageName, 0)
+                                    .versionName
+                                    ?.toDoubleOrNull() ?: 1.0
+                            } catch (_: Exception) {
+                                1.0
                             }
-                        } else {
-                            OutlinedButton(
-                                onClick = {
-                                    onDownloadInstallUpdate(
-                                        "https://raw.githubusercontent.com/RiddhiRaman/system_resources/main/release/app-release.apk",
-                                        ""
+                            val isNewer = updateInfo.versionCode > currentVersion
+                            if (isNewer) {
+                                Button(
+                                    onClick = {
+                                        onDownloadInstallUpdate(
+                                            updateInfo.downloadUrl,
+                                            updateInfo.sha256
+                                        )
+                                    },
+                                    modifier = Modifier.weight(1f),
+                                    colors = ButtonDefaults.buttonColors(
+                                        containerColor = Color(0xFF10B981)
                                     )
-                                },
-                                modifier = Modifier.weight(1f)
-                            ) {
-                                Text("Reinstall v1.0")
+                                ) {
+                                    Text("Update v${updateInfo.versionCode}")
+                                }
+                            } else {
+                                OutlinedButton(
+                                    onClick = {
+                                        onDownloadInstallUpdate(
+                                            updateInfo.downloadUrl,
+                                            updateInfo.sha256
+                                        )
+                                    },
+                                    modifier = Modifier.weight(1f)
+                                ) {
+                                    Text("Reinstall v${updateInfo.versionCode}")
+                                }
                             }
                         }
                     }

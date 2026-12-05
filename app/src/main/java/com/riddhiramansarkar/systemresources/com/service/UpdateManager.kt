@@ -38,10 +38,13 @@ class UpdateManager {
                     val jsonStr = connection.inputStream.bufferedReader().use { it.readText() }
                     val json = JSONObject(jsonStr)
                     val info = UpdateInfo(
-                        versionCode = json.optInt("versionCode", 1),
-                        versionName = json.optString("versionName", "1.0.0"),
-                        apkUrl = json.optString("apkUrl", ""),
+                        packageName = json.optString("packageName", ""),
+                        name = json.optString("name", ""),
+                        description = json.optString("description", ""),
+                        versionCode = json.optDouble("versionCode", 1.0),
                         sha256 = json.optString("sha256", ""),
+                        iconUrl = json.optString("iconUrl", ""),
+                        downloadUrl = json.optString("downloadUrl", json.optString("apkUrl", "")),
                         releaseNotes = json.optString("releaseNotes", "")
                     )
                     Result.success(info)
