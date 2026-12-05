@@ -233,6 +233,10 @@ class OverlayService : Service() {
                 }
                 return super.onTouchEvent(event)
             }
+        }.apply {
+            setViewTreeLifecycleOwner(serviceLifecycleOwner)
+            setViewTreeViewModelStoreOwner(serviceLifecycleOwner)
+            setViewTreeSavedStateRegistryOwner(serviceLifecycleOwner)
         }
 
         val composeView = ComposeView(this).apply {
