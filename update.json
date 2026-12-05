@@ -2,6 +2,6 @@
   "versionCode": 1,
   "versionName": "1.0.0",
   "apkUrl": "https://raw.githubusercontent.com/dev-riddhi/system_resources/main/release/app-release.apk",
-  "sha256": "67b9c4b66a047b2603f33bdc9f2032f3df82949be2dce711ede171398915526b",
-  "releaseNotes": "v1.0.0 fix release: Enhanced reactive overlay service state tracking, window manager permission safeguards, fallback badge when all stats are disabled, and SHA-256 update verification."
+  "sha256": "6fe42266b1e7138bd84b307f82002f2a030fa3264160d4b3f1d42f44505BF3FC",
+  "releaseNotes": "Official release v1.0.0 with ViewGroup container touch interception for 100% reliable overlay dragging across all apps, Material 3 Expressive UI, customizable floating metrics, window opacity control, SHA-256 installer verification, and task removal cleanup."
 }

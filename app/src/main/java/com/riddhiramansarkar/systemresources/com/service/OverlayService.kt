@@ -160,6 +160,7 @@ class OverlayService : Service() {
         }
     }
 
+    @android.annotation.SuppressLint("ClickableViewAccessibility")
     private fun setupOverlayWindow() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !android.provider.Settings.canDrawOverlays(this)) {
             stopSelf()
@@ -183,6 +184,57 @@ class OverlayService : Service() {
             y = 300
         }
 
+        val container = object : android.widget.FrameLayout(this) {
+            private var initialX = 0
+            private var initialY = 0
+            private var initialTouchX = 0f
+            private var initialTouchY = 0f
+
+            override fun onInterceptTouchEvent(ev: MotionEvent): Boolean {
+                if (!settingsRepository.settingsFlow.value.isDraggable) {
+                    return false
+                }
+                when (ev.actionMasked) {
+                    MotionEvent.ACTION_DOWN -> {
+                        initialX = params.x
+                        initialY = params.y
+                        initialTouchX = ev.rawX
+                        initialTouchY = ev.rawY
+                    }
+                    MotionEvent.ACTION_MOVE -> {
+                        val dx = Math.abs(ev.rawX - initialTouchX)
+                        val dy = Math.abs(ev.rawY - initialTouchY)
+                        if (dx > 3 || dy > 3) {
+                            return true
+                        }
+                    }
+                }
+                return super.onInterceptTouchEvent(ev)
+            }
+
+            @android.annotation.SuppressLint("ClickableViewAccessibility")
+            override fun onTouchEvent(event: MotionEvent): Boolean {
+                if (!settingsRepository.settingsFlow.value.isDraggable) {
+                    return false
+                }
+                when (event.actionMasked) {
+                    MotionEvent.ACTION_DOWN -> return true
+                    MotionEvent.ACTION_MOVE -> {
+                        params.x = initialX + (event.rawX - initialTouchX).toInt()
+                        params.y = initialY + (event.rawY - initialTouchY).toInt()
+                        try {
+                            windowManager.updateViewLayout(this, params)
+                        } catch (_: Exception) {}
+                        return true
+                    }
+                    MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                        return true
+                    }
+                }
+                return super.onTouchEvent(event)
+            }
+        }
+
         val composeView = ComposeView(this).apply {
             setViewTreeLifecycleOwner(serviceLifecycleOwner)
             setViewTreeViewModelStoreOwner(serviceLifecycleOwner)
@@ -197,38 +249,11 @@ class OverlayService : Service() {
             }
         }
 
-        var initialX = 0
-        var initialY = 0
-        var initialTouchX = 0f
-        var initialTouchY = 0f
-
-        composeView.setOnTouchListener { _, event ->
-            if (!settingsRepository.settingsFlow.value.isDraggable) {
-                return@setOnTouchListener false
-            }
-            when (event.action) {
-                MotionEvent.ACTION_DOWN -> {
-                    initialX = params.x
-                    initialY = params.y
-                    initialTouchX = event.rawX
-                    initialTouchY = event.rawY
-                    true
-                }
-                MotionEvent.ACTION_MOVE -> {
-                    params.x = initialX + (event.rawX - initialTouchX).toInt()
-                    params.y = initialY + (event.rawY - initialTouchY).toInt()
-                    try {
-                        windowManager.updateViewLayout(composeView, params)
-                    } catch (_: Exception) {}
-                    true
-                }
-                else -> false
-            }
-        }
-
+        container.addView(composeView)
         overlayView = composeView
+
         try {
-            windowManager.addView(composeView, params)
+            windowManager.addView(container, params)
         } catch (_: Exception) {}
     }
 

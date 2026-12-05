@@ -30,7 +30,6 @@ fun OverlayCard(
     modifier: Modifier = Modifier
 ) {
     val bgAlpha = settings.opacity.coerceIn(0.1f, 1.0f)
-
     val hasAnyVisible = settings.showCpu || settings.showGpu || settings.showRam || settings.showFps || settings.showRefreshRate
 
     Surface(
