@@ -1,7 +1,7 @@
 {
   "versionCode": 1,
   "versionName": "1.0.0",
-  "apkUrl": "https://raw.githubusercontent.com/RiddhiRaman/system_resources/main/release/app-release.apk",
+  "apkUrl": "https://raw.githubusercontent.com/dev-riddhi/system_resources/main/release/app-release.apk",
   "sha256": "196cc9ae4f5be13ec213123b5b110b634124184e2cbda59166baf30da65deb63",
   "releaseNotes": "Official signed release v1.0.0 of System Resources (signed by Riddhi Raman Sarkar). Features Material 3 Expressive UI, customizable floating metrics, window opacity control, draggable toggle, SHA-256 installer verification, and task removal cleanup."
 }
