@@ -49,7 +49,7 @@ class UpdateManager {
                     )
                     Result.success(info)
                 } else {
-                    Result.failure(Exception("HTTP Error: ${connection.responseCode}"))
+                    Result.failure(Exception(httpErrorMessage(connection.responseCode, connection.responseMessage)))
                 }
             } catch (e: Exception) {
                 Result.failure(e)
@@ -123,5 +123,16 @@ class UpdateManager {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
         context.startActivity(intent)
+    }
+
+    private fun httpErrorMessage(code: Int, responseMessage: String?): String = when (code) {
+        400 -> "Bad request (HTTP 400)"
+        401 -> "Unauthorized access (HTTP 401)"
+        403 -> "Access denied or rate limited (HTTP 403)"
+        404 -> "No release metadata found on GitHub (HTTP 404)"
+        408 -> "Request timed out (HTTP 408)"
+        429 -> "Too many requests — try again later (HTTP 429)"
+        in 500..599 -> "GitHub server error (HTTP $code)"
+        else -> "HTTP $code: ${responseMessage?.takeIf { it.isNotBlank() } ?: "Request failed"}"
     }
 }
