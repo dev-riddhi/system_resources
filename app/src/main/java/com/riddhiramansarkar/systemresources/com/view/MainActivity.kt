@@ -75,6 +75,7 @@ class MainActivity : ComponentActivity() {
                     uiState = uiState,
                     onRequestOverlayPermission = { requestOverlayPermission() },
                     onRequestNotificationPermission = { requestNotificationPermission() },
+                    onRequestInstallPermission = { requestInstallPermission() },
                     onToggleService = { viewModel.toggleService() },
                     onToggleCpu = { viewModel.toggleShowCpu() },
                     onToggleGpu = { viewModel.toggleShowGpu() },
@@ -110,6 +111,16 @@ class MainActivity : ComponentActivity() {
             notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
     }
+
+    private fun requestInstallPermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val intent = Intent(
+                Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                Uri.parse("package:$packageName")
+            )
+            startActivity(intent)
+        }
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
@@ -118,6 +129,7 @@ fun DashboardScreen(
     uiState: MainUiState,
     onRequestOverlayPermission: () -> Unit,
     onRequestNotificationPermission: () -> Unit,
+    onRequestInstallPermission: () -> Unit,
     onToggleService: () -> Unit,
     onToggleCpu: () -> Unit,
     onToggleGpu: () -> Unit,
@@ -332,6 +344,14 @@ fun DashboardScreen(
                             title = "Notifications Permission",
                             isGranted = uiState.isNotificationPermissionGranted,
                             onGrant = onRequestNotificationPermission
+                        )
+                    }
+
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                        PermissionItemRow(
+                            title = "Install Unknown Apps",
+                            isGranted = uiState.isInstallPermissionGranted,
+                            onGrant = onRequestInstallPermission
                         )
                     }
                 }

@@ -22,7 +22,7 @@ class UpdateManager {
 
     companion object {
         const val DEFAULT_UPDATE_URL =
-            "https://raw.githubusercontent.com/dev-riddhi/system_resources/main/update.json"
+            "https://github.com/dev-riddhi/system_resources/releases/latest/download/update.json"
     }
 
     suspend fun fetchUpdateInfo(urlStr: String = DEFAULT_UPDATE_URL): Result<UpdateInfo> =

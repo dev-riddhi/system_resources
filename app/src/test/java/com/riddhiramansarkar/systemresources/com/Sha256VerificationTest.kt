@@ -52,7 +52,7 @@ class Sha256VerificationTest {
     @Test
     fun testDefaultUpdateUrl() {
         assertEquals(
-            "https://raw.githubusercontent.com/dev-riddhi/system_resources/main/update.json",
+            "https://github.com/dev-riddhi/system_resources/releases/latest/download/update.json",
             UpdateManager.DEFAULT_UPDATE_URL
         )
     }

@@ -59,10 +59,17 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             true
         }
 
+        val canRequestInstalls = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            context.packageManager.canRequestPackageInstalls()
+        } else {
+            true
+        }
+
         _uiState.update {
             it.copy(
                 isOverlayPermissionGranted = canDrawOverlay,
                 isNotificationPermissionGranted = notificationGranted,
+                isInstallPermissionGranted = canRequestInstalls,
                 isServiceRunning = OverlayService.isServiceRunning
             )
         }

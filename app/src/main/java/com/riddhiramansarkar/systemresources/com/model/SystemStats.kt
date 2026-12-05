@@ -46,6 +46,7 @@ data class UpdateInfo(
 data class MainUiState(
     val isOverlayPermissionGranted: Boolean = false,
     val isNotificationPermissionGranted: Boolean = false,
+    val isInstallPermissionGranted: Boolean = false,
     val isServiceRunning: Boolean = false,
     val settings: OverlaySettings = OverlaySettings(),
     val updateInfo: UpdateInfo? = null,
