@@ -1,0 +1,58 @@
+# System Resources - Android Floating Monitor Overlay
+
+System Resources is a lightweight Android application built with **Jetpack Compose** and **Material 3 Expressive UI** that displays real-time hardware performance metrics (CPU, GPU, RAM, FPS, and Display Refresh Rate) in a customizable, semi-transparent floating overlay.
+
+---
+
+## 🏛️ MVVM Architecture & Directory Layout
+
+The application strictly follows the **MVVM (Model-View-ViewModel)** design pattern across modularized packages:
+
+```
+com.riddhiramansarkar.systemresources.com/
+├── model/
+│   ├── SystemStats.kt              # Metrics, OverlaySettings & UpdateInfo data models
+│   └── SettingsRepository.kt       # Persistent SharedPreferences settings repository
+├── viewmodel/
+│   └── MainViewModel.kt            # StateFlow UI state, settings & updater actions
+├── view/
+│   ├── MainActivity.kt             # Material 3 Expressive Dashboard View
+│   ├── OverlayCard.kt              # Ultra-compact floating icon+unit badge View
+│   └── theme/                      # Compose Material 3 color & theme definitions
+├── service/
+│   ├── OverlayService.kt           # Foreground Service managing WindowManager & dragging
+│   └── UpdateManager.kt            # APK download, SHA-256 verification & installer
+└── monitor/
+    └── SystemStatsMonitor.kt       # Hardware & performance sampling engine
+```
+
+---
+
+## ✨ Key Features
+
+1. **Floating Window Customization**:
+   - **Visible Metrics**: Individually toggle CPU (⚡), GPU (🎮), RAM (🧠), FPS (🎯), and Refresh Rate (📺).
+   - **Minimalist Icon+Unit Display**: Ultra-compact badges (e.g. `⚡45%`, `🎮30%`, `🧠3.2G`, `🎯60`, `📺120Hz`).
+   - **Draggable Window Toggle**: Enable or disable 2D touch dragging across applications.
+   - **Opacity Control**: Adjust floating window transparency from 20% to 100%.
+
+2. **Task Removal Lifecycle (`onTaskRemoved`)**:
+   - Configured with `stopWithTask="true"`.
+   - Swiping the app away from recent apps immediately terminates all foreground and background overlay tasks.
+
+3. **In-App Update & Reinstall System (SHA-256)**:
+   - Fetches release metadata from `update.json`.
+   - Calculates **SHA-256** checksum via `MessageDigest` before launching `FileProvider` package installation.
+   - Supports forced reinstallation of the active release version.
+
+---
+
+## 🛠️ Build Commands
+
+```bash
+# Build Debug APK
+./gradlew app:assembleDebug
+
+# Build Release APK
+./gradlew app:assembleRelease
+```
