@@ -130,45 +130,75 @@ class SystemStatsMonitor(private val context: Context) {
     }
 
     /**
-     * Attempts to read GPU load/busy info from standard sysfs locations.
-     * Gracefully falls back to frequency or "N/A" if non-root access is restricted.
+     * Attempts to read GPU load/busy info from standard sysfs locations across Adreno, Mali,
+     * MediaTek, Exynos, and Tensor SoCs. Gracefully falls back to frequency or "N/A".
      */
     private fun readGpuInfo(): String {
-        val pathsToTry = listOf(
+        val staticPaths = mutableListOf(
+            "/sys/class/kgsl/kgsl-3d0/gpu_busy_percentage",
             "/sys/class/kgsl/kgsl-3d0/gpubusy",
-            "/sys/class/kgsl/kgsl-3d0/gpuclk",
-            "/sys/class/devfreq/gpufreq/cur_freq",
             "/sys/kernel/gpu/gpu_busy",
-            "/sys/class/devfreq/17000000.gpu/load"
+            "/sys/module/ged/parameters/gpu_loading",
+            "/sys/class/misc/mali0/device/utilization",
+            "/sys/devices/platform/mali0/utilization",
+            "/sys/class/devfreq/17000000.gpu/load",
+            "/sys/class/devfreq/gpufreq/cur_freq",
+            "/sys/class/kgsl/kgsl-3d0/gpuclk"
         )
 
-        for (path in pathsToTry) {
+        // Dynamically discover devfreq GPU nodes
+        try {
+            val devfreqDir = File("/sys/class/devfreq")
+            if (devfreqDir.exists() && devfreqDir.isDirectory) {
+                devfreqDir.listFiles()?.forEach { dir ->
+                    val name = dir.name.lowercase()
+                    if (name.contains("gpu") || name.contains("mali") || name.contains("kgsl") || name.contains("g3d")) {
+                        staticPaths.add("${dir.absolutePath}/load")
+                        staticPaths.add("${dir.absolutePath}/cur_freq")
+                    }
+                }
+            }
+        } catch (_: Exception) {}
+
+        for (path in staticPaths) {
             try {
                 val file = File(path)
                 if (file.exists() && file.canRead()) {
                     val text = file.readText().trim()
+                    if (text.isEmpty()) continue
+
                     if (path.endsWith("gpubusy")) {
-                        val parts = text.trim().split("\\s+".toRegex())
+                        val parts = text.split("\\s+".toRegex())
                         if (parts.size >= 2) {
                             val busy = parts[0].toFloatOrNull() ?: 0f
-                            val total = parts[1].toFloatOrNull() ?: 1f
-                            if (total > 0) {
-                                val pct = (busy / total) * 100f
+                            val total = parts[1].toFloatOrNull() ?: 0f
+                            if (total > 0f) {
+                                val pct = ((busy / total) * 100f).coerceIn(0f, 100f)
                                 return "${pct.toInt()}%"
                             }
                         }
-                    } else if (text.isNotEmpty()) {
-                        val valLong = text.toLongOrNull()
-                        return if (valLong != null && valLong > 100000) {
-                            "${valLong / 1_000_000} MHz"
-                        } else {
-                            "$text%"
+                    } else if (path.endsWith("load")) {
+                        // Some devfreq load files format as "45@300000000Hz" or "45"
+                        val loadStr = text.substringBefore("@").trim().removeSuffix("%")
+                        val loadVal = loadStr.toFloatOrNull()
+                        if (loadVal != null) {
+                            return "${loadVal.toInt().coerceIn(0, 100)}%"
+                        }
+                    } else {
+                        val cleanText = text.removeSuffix("%").trim()
+                        val valLong = cleanText.toLongOrNull()
+                        if (valLong != null) {
+                            return if (valLong > 100_000L) {
+                                "${valLong / 1_000_000L}MHz"
+                            } else {
+                                "${valLong.coerceIn(0L, 100L)}%"
+                            }
                         }
                     }
                 }
             } catch (_: Exception) {}
         }
-        return "Active"
+        return "N/A"
     }
 
     /**

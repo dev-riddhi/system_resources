@@ -2,6 +2,6 @@
   "versionCode": 1,
   "versionName": "1.0.0",
   "apkUrl": "https://raw.githubusercontent.com/dev-riddhi/system_resources/main/release/app-release.apk",
-  "sha256": "c7ef5458863c1a079dae03d84e1c06d193caa5214e165477337f5b8dd9f5c8b9",
-  "releaseNotes": "Official release v1.0.0 featuring Material 3 Expressive UI, ViewTreeLifecycleOwner container attachment fix, smooth floating menu drag gestures, customizable metrics, window opacity control, SHA-256 installer verification, unit tests, and task removal cleanup."
+  "sha256": "547596713b8b39543ba5cbf85fc785d058e648c3f9c5d5cfd698e6e1da762aa2",
+  "releaseNotes": "Official release v1.0.0 featuring Material 3 Expressive UI, multi-SoC GPU sysfs inspector, draggable gesture container, customizable floating metrics, window opacity control, SHA-256 installer verification, 12 unit tests, and automatic task removal cleanup."
 }
