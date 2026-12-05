@@ -38,6 +38,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 _uiState.update { it.copy(settings = settings) }
             }
         }
+        viewModelScope.launch {
+            OverlayService.isRunningFlow.collect { isRunning ->
+                _uiState.update { it.copy(isServiceRunning = isRunning) }
+            }
+        }
         refreshState()
     }
 

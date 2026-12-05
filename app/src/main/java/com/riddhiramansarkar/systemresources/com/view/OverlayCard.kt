@@ -31,6 +31,8 @@ fun OverlayCard(
 ) {
     val bgAlpha = settings.opacity.coerceIn(0.1f, 1.0f)
 
+    val hasAnyVisible = settings.showCpu || settings.showGpu || settings.showRam || settings.showFps || settings.showRefreshRate
+
     Surface(
         modifier = modifier
             .wrapContentSize()
@@ -47,41 +49,49 @@ fun OverlayCard(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            if (settings.showCpu) {
+            if (!hasAnyVisible) {
                 CompactBadge(
-                    icon = "⚡",
-                    value = "${stats.cpuUsagePercent.toInt()}%",
-                    color = getCpuColor(stats.cpuUsagePercent)
+                    icon = "⚙️",
+                    value = "Stats",
+                    color = Color(0xFF9CA3AF)
                 )
-            }
-            if (settings.showGpu) {
-                CompactBadge(
-                    icon = "🎮",
-                    value = stats.gpuUsageInfo,
-                    color = Color(0xFF38BDF8)
-                )
-            }
-            if (settings.showRam) {
-                val ramGb = String.format(java.util.Locale.US, "%.1fG", stats.usedMemoryMb / 1024f)
-                CompactBadge(
-                    icon = "🧠",
-                    value = ramGb,
-                    color = getRamColor(stats.memoryUsagePercent)
-                )
-            }
-            if (settings.showFps) {
-                CompactBadge(
-                    icon = "🎯",
-                    value = "${stats.fps}",
-                    color = Color(0xFF4ADE80)
-                )
-            }
-            if (settings.showRefreshRate) {
-                CompactBadge(
-                    icon = "📺",
-                    value = "${stats.refreshRateHz.toInt()}Hz",
-                    color = Color(0xFFA78BFA)
-                )
+            } else {
+                if (settings.showCpu) {
+                    CompactBadge(
+                        icon = "⚡",
+                        value = "${stats.cpuUsagePercent.toInt()}%",
+                        color = getCpuColor(stats.cpuUsagePercent)
+                    )
+                }
+                if (settings.showGpu) {
+                    CompactBadge(
+                        icon = "🎮",
+                        value = stats.gpuUsageInfo,
+                        color = Color(0xFF38BDF8)
+                    )
+                }
+                if (settings.showRam) {
+                    val ramGb = String.format(java.util.Locale.US, "%.1fG", stats.usedMemoryMb / 1024f)
+                    CompactBadge(
+                        icon = "🧠",
+                        value = ramGb,
+                        color = getRamColor(stats.memoryUsagePercent)
+                    )
+                }
+                if (settings.showFps) {
+                    CompactBadge(
+                        icon = "🎯",
+                        value = "${stats.fps}",
+                        color = Color(0xFF4ADE80)
+                    )
+                }
+                if (settings.showRefreshRate) {
+                    CompactBadge(
+                        icon = "📺",
+                        value = "${stats.refreshRateHz.toInt()}Hz",
+                        color = Color(0xFFA78BFA)
+                    )
+                }
             }
         }
     }

@@ -41,6 +41,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import android.provider.Settings
+
 /**
  * Foreground service managing the floating WindowManager overlay view and monitoring engine.
  * Automatically shuts down when the app task is removed from recents.
@@ -50,8 +55,11 @@ class OverlayService : Service() {
     companion object {
         const val CHANNEL_ID = "system_resources_overlay_channel"
         const val NOTIFICATION_ID = 1001
-        var isServiceRunning = false
-            private set
+
+        private val _isRunningFlow = MutableStateFlow(false)
+        val isRunningFlow: StateFlow<Boolean> = _isRunningFlow.asStateFlow()
+
+        val isServiceRunning: Boolean get() = _isRunningFlow.value
     }
 
     private val serviceJob = SupervisorJob()
@@ -67,7 +75,7 @@ class OverlayService : Service() {
 
     override fun onCreate() {
         super.onCreate()
-        isServiceRunning = true
+        _isRunningFlow.value = true
         statsMonitor = SystemStatsMonitor(this)
         settingsRepository = SettingsRepository(this)
         windowManager = getSystemService(Context.WINDOW_SERVICE) as WindowManager
@@ -94,7 +102,7 @@ class OverlayService : Service() {
 
     override fun onDestroy() {
         super.onDestroy()
-        isServiceRunning = false
+        _isRunningFlow.value = false
         statsMonitor.stopMonitoring()
         serviceScope.cancel()
 
@@ -153,6 +161,11 @@ class OverlayService : Service() {
     }
 
     private fun setupOverlayWindow() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !android.provider.Settings.canDrawOverlays(this)) {
+            stopSelf()
+            return
+        }
+
         val params = WindowManager.LayoutParams(
             WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.WRAP_CONTENT,
@@ -214,7 +227,9 @@ class OverlayService : Service() {
         }
 
         overlayView = composeView
-        windowManager.addView(composeView, params)
+        try {
+            windowManager.addView(composeView, params)
+        } catch (_: Exception) {}
     }
 
     /**
