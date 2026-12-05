@@ -71,3 +71,13 @@ com.riddhiramansarkar.systemresources.com/
 # Build Release APK
 ./gradlew app:assembleRelease
 ```
+
+---
+
+## 🚀 Git Release Push Workflow
+
+Every time a **git release push** is requested:
+1. Build the release APK (`./gradlew app:assembleRelease`).
+2. Create or update `build/update.json` with values based on the current changes (`versionCode` as decimal from `versionName`, `sha256` checksum of `app-release.apk`, `downloadUrl`, and `releaseNotes`).
+3. Keep all `build/` folder files out of GitHub (ignored via `.gitignore`).
+4. Publish the GitHub release (`gh release create <tag> app/build/outputs/apk/release/app-release.apk build/update.json ...`) with both the release APK and `build/update.json` attached.
