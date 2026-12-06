@@ -103,7 +103,12 @@ else
     ANDROID_SERIAL="$SELECTED_DEVICE" ./gradlew installDebug
 fi
 
-# 4. Launch app
+# 4. Grant DUMP permission via ADB (for SurfaceFlinger/gfxinfo stats)
+echo ""
+echo "Granting DUMP permission via ADB..."
+"$ADB_EXE" -s "$SELECTED_DEVICE" shell pm grant "$PACKAGE_NAME" android.permission.DUMP 2>/dev/null || true
+
+# 5. Launch app
 echo ""
 echo "Launching $PACKAGE_NAME on $SELECTED_DEVICE..."
 "$ADB_EXE" -s "$SELECTED_DEVICE" shell monkey -p "$PACKAGE_NAME" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1

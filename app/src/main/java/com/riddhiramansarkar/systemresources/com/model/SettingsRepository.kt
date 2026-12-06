@@ -23,8 +23,10 @@ class SettingsRepository(context: Context) {
             showCpu = prefs.getBoolean(KEY_SHOW_CPU, true),
             showGpu = prefs.getBoolean(KEY_SHOW_GPU, true),
             showRam = prefs.getBoolean(KEY_SHOW_RAM, true),
-            showFps = prefs.getBoolean(KEY_SHOW_FPS, true),
             showRefreshRate = prefs.getBoolean(KEY_SHOW_REFRESH, true),
+            showNetworkSpeed = prefs.getBoolean(KEY_SHOW_NET_SPEED, true),
+            showPing = prefs.getBoolean(KEY_SHOW_PING, true),
+            isVertical = prefs.getBoolean(KEY_IS_VERTICAL, false),
             isDraggable = prefs.getBoolean(KEY_IS_DRAGGABLE, true),
             opacity = prefs.getFloat(KEY_OPACITY, 0.8f)
         )
@@ -37,8 +39,10 @@ class SettingsRepository(context: Context) {
                 .putBoolean(KEY_SHOW_CPU, updated.showCpu)
                 .putBoolean(KEY_SHOW_GPU, updated.showGpu)
                 .putBoolean(KEY_SHOW_RAM, updated.showRam)
-                .putBoolean(KEY_SHOW_FPS, updated.showFps)
                 .putBoolean(KEY_SHOW_REFRESH, updated.showRefreshRate)
+                .putBoolean(KEY_SHOW_NET_SPEED, updated.showNetworkSpeed)
+                .putBoolean(KEY_SHOW_PING, updated.showPing)
+                .putBoolean(KEY_IS_VERTICAL, updated.isVertical)
                 .putBoolean(KEY_IS_DRAGGABLE, updated.isDraggable)
                 .putFloat(KEY_OPACITY, updated.opacity)
                 .apply()
@@ -50,8 +54,10 @@ class SettingsRepository(context: Context) {
         private const val KEY_SHOW_CPU = "show_cpu"
         private const val KEY_SHOW_GPU = "show_gpu"
         private const val KEY_SHOW_RAM = "show_ram"
-        private const val KEY_SHOW_FPS = "show_fps"
         private const val KEY_SHOW_REFRESH = "show_refresh"
+        private const val KEY_SHOW_NET_SPEED = "show_net_speed"
+        private const val KEY_SHOW_PING = "show_ping"
+        private const val KEY_IS_VERTICAL = "is_vertical"
         private const val KEY_IS_DRAGGABLE = "is_draggable"
         private const val KEY_OPACITY = "opacity"
     }

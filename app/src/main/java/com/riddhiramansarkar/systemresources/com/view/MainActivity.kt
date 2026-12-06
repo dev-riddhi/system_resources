@@ -11,6 +11,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -21,9 +22,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
+import com.riddhiramansarkar.systemresources.com.R
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -80,8 +86,10 @@ class MainActivity : ComponentActivity() {
                     onToggleCpu = { viewModel.toggleShowCpu() },
                     onToggleGpu = { viewModel.toggleShowGpu() },
                     onToggleRam = { viewModel.toggleShowRam() },
-                    onToggleFps = { viewModel.toggleShowFps() },
                     onToggleRefresh = { viewModel.toggleShowRefresh() },
+                    onToggleNetworkSpeed = { viewModel.toggleShowNetworkSpeed() },
+                    onTogglePing = { viewModel.toggleShowPing() },
+                    onToggleOrientation = { viewModel.toggleOrientation() },
                     onToggleDraggable = { viewModel.toggleDraggable() },
                     onOpacityChange = { viewModel.setOpacity(it) },
                     onCheckForUpdates = { viewModel.checkForUpdates() },
@@ -134,8 +142,10 @@ fun DashboardScreen(
     onToggleCpu: () -> Unit,
     onToggleGpu: () -> Unit,
     onToggleRam: () -> Unit,
-    onToggleFps: () -> Unit,
     onToggleRefresh: () -> Unit,
+    onToggleNetworkSpeed: () -> Unit,
+    onTogglePing: () -> Unit,
+    onToggleOrientation: () -> Unit,
     onToggleDraggable: () -> Unit,
     onOpacityChange: (Float) -> Unit,
     onCheckForUpdates: () -> Unit,
@@ -145,14 +155,24 @@ fun DashboardScreen(
         topBar = {
             TopAppBar(
                 title = {
-                    Text(
-                        text = "System Resources M3",
-                        fontWeight = FontWeight.Bold
-                    )
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Image(
+                            painter = painterResource(id = R.drawable.app_icon),
+                            contentDescription = "App Icon",
+                            modifier = Modifier
+                                .size(32.dp)
+                                .clip(RoundedCornerShape(8.dp))
+                        )
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Text(
+                            text = "System Resources",
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer,
-                    titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                    containerColor = MaterialTheme.colorScheme.surface,
+                    titleContentColor = MaterialTheme.colorScheme.onSurface
                 )
             )
         }
@@ -248,18 +268,47 @@ fun DashboardScreen(
                             label = { Text("🧠 RAM") }
                         )
                         FilterChip(
-                            selected = uiState.settings.showFps,
-                            onClick = onToggleFps,
-                            label = { Text("🎯 FPS") }
-                        )
-                        FilterChip(
                             selected = uiState.settings.showRefreshRate,
                             onClick = onToggleRefresh,
                             label = { Text("📺 Display") }
                         )
+                        FilterChip(
+                            selected = uiState.settings.showNetworkSpeed,
+                            onClick = onToggleNetworkSpeed,
+                            label = { Text("🌐 Net") }
+                        )
+                        FilterChip(
+                            selected = uiState.settings.showPing,
+                            onClick = onTogglePing,
+                            label = { Text("📶 Ping") }
+                        )
                     }
 
                     Spacer(modifier = Modifier.height(4.dp))
+
+                    // Orientation Option
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "Vertical Overlay",
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                            Text(
+                                text = "Stack metrics vertically instead of horizontally",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Switch(
+                            checked = uiState.settings.isVertical,
+                            onCheckedChange = { onToggleOrientation() }
+                        )
+                    }
 
                     // Dragging Option
                     Row(

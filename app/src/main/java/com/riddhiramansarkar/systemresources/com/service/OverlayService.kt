@@ -97,7 +97,18 @@ class OverlayService : Service() {
      */
     override fun onTaskRemoved(rootIntent: Intent?) {
         super.onTaskRemoved(rootIntent)
+        _isRunningFlow.value = false
+        statsMonitor.stopMonitoring()
+        serviceScope.cancel()
+        if (overlayView != null) {
+            try {
+                windowManager.removeView(overlayView)
+            } catch (_: Exception) {}
+            overlayView = null
+        }
+        stopForeground(STOP_FOREGROUND_REMOVE)
         stopSelf()
+        android.os.Process.killProcess(android.os.Process.myPid())
     }
 
     override fun onDestroy() {

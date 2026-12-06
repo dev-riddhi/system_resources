@@ -113,7 +113,11 @@ if ($Variant -eq "release") {
     }
 }
 
-# 4. Launch app
+# 4. Grant DUMP permission via ADB (for SurfaceFlinger/gfxinfo stats)
+Write-Host "`nGranting DUMP permission via ADB..."
+& $AdbExe -s $selectedDevice shell pm grant $PackageName android.permission.DUMP 2>$null
+
+# 5. Launch app
 Write-Host "`nLaunching $PackageName on $selectedDevice..."
 & $AdbExe -s $selectedDevice shell monkey -p $PackageName -c android.intent.category.LAUNCHER 1 | Out-Null
 

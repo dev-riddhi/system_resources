@@ -9,8 +9,10 @@ data class SystemStats(
     val usedMemoryMb: Long = 0L,
     val totalMemoryMb: Long = 0L,
     val memoryUsagePercent: Float = 0f,
-    val fps: Int = 0,
-    val refreshRateHz: Float = 60f
+    val refreshRateHz: Float = 60f,
+    val downloadSpeedKbps: Float = 0f,
+    val uploadSpeedKbps: Float = 0f,
+    val pingMs: Int = -1
 )
 
 /**
@@ -20,8 +22,10 @@ data class OverlaySettings(
     val showCpu: Boolean = true,
     val showGpu: Boolean = true,
     val showRam: Boolean = true,
-    val showFps: Boolean = true,
     val showRefreshRate: Boolean = true,
+    val showNetworkSpeed: Boolean = true,
+    val showPing: Boolean = true,
+    val isVertical: Boolean = false,
     val isDraggable: Boolean = true,
     val opacity: Float = 0.8f
 )

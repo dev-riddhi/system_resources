@@ -97,8 +97,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun toggleShowCpu() = updateSettings { it.copy(showCpu = !it.showCpu) }
     fun toggleShowGpu() = updateSettings { it.copy(showGpu = !it.showGpu) }
     fun toggleShowRam() = updateSettings { it.copy(showRam = !it.showRam) }
-    fun toggleShowFps() = updateSettings { it.copy(showFps = !it.showFps) }
     fun toggleShowRefresh() = updateSettings { it.copy(showRefreshRate = !it.showRefreshRate) }
+    fun toggleShowNetworkSpeed() = updateSettings { it.copy(showNetworkSpeed = !it.showNetworkSpeed) }
+    fun toggleShowPing() = updateSettings { it.copy(showPing = !it.showPing) }
+    fun toggleOrientation() = updateSettings { it.copy(isVertical = !it.isVertical) }
     fun toggleDraggable() = updateSettings { it.copy(isDraggable = !it.isDraggable) }
     fun setOpacity(opacity: Float) = updateSettings { it.copy(opacity = opacity) }
 

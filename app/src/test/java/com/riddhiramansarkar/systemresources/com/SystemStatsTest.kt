@@ -17,7 +17,6 @@ class SystemStatsTest {
         assertTrue(settings.showCpu)
         assertTrue(settings.showGpu)
         assertTrue(settings.showRam)
-        assertTrue(settings.showFps)
         assertTrue(settings.showRefreshRate)
         assertTrue(settings.isDraggable)
         assertEquals(0.8f, settings.opacity, 0.001f)
@@ -29,7 +28,6 @@ class SystemStatsTest {
             showCpu = false,
             showGpu = true,
             showRam = false,
-            showFps = true,
             showRefreshRate = false,
             isDraggable = false,
             opacity = 0.5f
@@ -37,7 +35,6 @@ class SystemStatsTest {
         assertFalse(settings.showCpu)
         assertTrue(settings.showGpu)
         assertFalse(settings.showRam)
-        assertTrue(settings.showFps)
         assertFalse(settings.showRefreshRate)
         assertFalse(settings.isDraggable)
         assertEquals(0.5f, settings.opacity, 0.001f)
@@ -51,7 +48,6 @@ class SystemStatsTest {
             usedMemoryMb = 3200L,
             totalMemoryMb = 8000L,
             memoryUsagePercent = 40f,
-            fps = 60,
             refreshRateHz = 120f
         )
         assertEquals(45.5f, stats.cpuUsagePercent, 0.001f)
@@ -59,7 +55,6 @@ class SystemStatsTest {
         assertEquals(3200L, stats.usedMemoryMb)
         assertEquals(8000L, stats.totalMemoryMb)
         assertEquals(40f, stats.memoryUsagePercent, 0.001f)
-        assertEquals(60, stats.fps)
         assertEquals(120f, stats.refreshRateHz, 0.001f)
     }
 
@@ -102,7 +97,6 @@ class SystemStatsTest {
         assertEquals(0L, stats.usedMemoryMb)
         assertEquals(0L, stats.totalMemoryMb)
         assertEquals(0f, stats.memoryUsagePercent, 0.001f)
-        assertEquals(0, stats.fps)
         assertEquals(60f, stats.refreshRateHz, 0.001f)
     }
 
